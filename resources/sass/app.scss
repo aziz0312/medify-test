@@ -6,3 +6,159 @@
 
 // Bootstrap
 @import 'bootstrap/scss/bootstrap';
+
+:root {
+    --simrs-sidebar-width: 260px;
+    --simrs-sidebar-bg: #0f172a;
+    --simrs-sidebar-surface: #1e293b;
+    --simrs-sidebar-border: #334155;
+    --simrs-sidebar-text: #cbd5e1;
+    --simrs-sidebar-text-active: #ffffff;
+    --simrs-accent: #0284c7;
+    --simrs-bg: #f1f5f9;
+}
+
+body {
+    background-color: var(--simrs-bg);
+}
+
+.simrs-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.simrs-sidebar {
+    width: var(--simrs-sidebar-width);
+    background-color: var(--simrs-sidebar-bg);
+    color: var(--simrs-sidebar-text);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    border-right: 1px solid var(--simrs-sidebar-border);
+    transition: transform 0.2s ease-in-out;
+    z-index: 1040;
+}
+
+.simrs-brand {
+    padding: 1rem 1.25rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #ffffff;
+    border-bottom: 1px solid var(--simrs-sidebar-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+}
+
+.simrs-nav {
+    padding: 0.75rem;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.simrs-nav-link,
+.simrs-tree-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    border-radius: 0.5rem;
+    color: var(--simrs-sidebar-text);
+    text-decoration: none;
+    background: transparent;
+    border: 0;
+    font-size: 0.925rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    margin-bottom: 0.2rem;
+}
+
+.simrs-nav-link:hover,
+.simrs-tree-toggle:hover {
+    background-color: var(--simrs-sidebar-surface);
+    color: var(--simrs-sidebar-text-active);
+}
+
+.simrs-nav-link:focus-visible,
+.simrs-tree-toggle:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+.simrs-nav-link.active {
+    background-color: var(--simrs-accent);
+    color: var(--simrs-sidebar-text-active);
+    font-weight: 600;
+}
+
+.simrs-tree-children {
+    list-style: none;
+    padding-left: 1rem;
+    margin: 0 0 0.35rem 0.65rem;
+    border-left: 1px solid var(--simrs-sidebar-border);
+}
+
+.simrs-tree-children .simrs-nav-link {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.simrs-chevron {
+    transition: transform 0.18s ease;
+    font-size: 0.75rem;
+}
+
+.simrs-tree-toggle[aria-expanded="true"] .simrs-chevron {
+    transform: rotate(90deg);
+}
+
+.simrs-sidebar-footer {
+    padding: 0.85rem 1rem;
+    border-top: 1px solid var(--simrs-sidebar-border);
+    background-color: rgba(30, 41, 59, 0.5);
+}
+
+.simrs-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.simrs-topbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.simrs-backdrop {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    .simrs-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+    }
+
+    .simrs-sidebar.show {
+        transform: translateX(0);
+    }
+
+    .simrs-backdrop.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.5);
+        z-index: 1035;
+    }
+}

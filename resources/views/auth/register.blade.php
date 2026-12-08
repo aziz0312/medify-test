@@ -40,6 +40,26 @@
                         </div>
 
                         <div class="row mb-3">
+                            <label for="role" class="col-md-4 col-form-label text-md-end">{{ __('Level User') }}</label>
+
+                            <div class="col-md-6">
+                                <select id="role" class="form-select @error('role') is-invalid @enderror" name="role" required>
+                                    <option value="admin" @selected(old('role', 'admin') == 'admin')>Admin (Semua Menu)</option>
+                                    <option value="pendaftaran" @selected(old('role') == 'pendaftaran')>Pendaftaran (Pasien &amp; Kunjungan)</option>
+                                    <option value="dokter" @selected(old('role') == 'dokter')>Dokter (Rekam Medis &amp; Obat)</option>
+                                    <option value="farmasi" @selected(old('role') == 'farmasi')>Farmasi (Master Items &amp; Kategori)</option>
+                                    <option value="kasir" @selected(old('role') == 'kasir')>Kasir (Billing &amp; Pembayaran)</option>
+                                </select>
+
+                                @error('role')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
                             <label for="password" class="col-md-4 col-form-label text-md-end">{{ __('Password') }}</label>
 
                             <div class="col-md-6">

@@ -11,11 +11,34 @@
                 <div class="card-header">Master Item</div>
 
                 <div class="card-body">
-                    <table>
+                    @if(!empty($data->foto))
+                        <div class="mb-3">
+                            <img src="{{ asset('storage/' . $data->foto) }}" alt="Foto {{ $data->nama }}" style="max-height: 200px;" class="img-thumbnail">
+                        </div>
+                    @endif
+                    <table class="table table-borderless">
+                        <tr>
+                            <th width="160">Kode</th>
+                            <td width="10">:</td>
+                            <td>{{$data->kode}}</td>
+                        </tr>
                         <tr>
                             <th>Nama</th>
                             <td>:</td>
                             <td>{{$data->nama}}</td>
+                        </tr>
+                        <tr>
+                            <th>Kategori</th>
+                            <td>:</td>
+                            <td>
+                                @if($data->kategoris->count())
+                                    @foreach($data->kategoris as $kat)
+                                        <span class="badge bg-secondary">{{ $kat->nama }}</span>
+                                    @endforeach
+                                @else
+                                    <span class="text-muted">-</span>
+                                @endif
+                            </td>
                         </tr>
                         <tr>
                             <th>Harga Beli</th>
@@ -25,12 +48,12 @@
                         <tr>
                             <th>Laba</th>
                             <td>:</td>
-                            <td>{{$data->laba}}</td>
+                            <td>{{$data->laba}}%</td>
                         </tr>
                         <tr>
                             <th>Harga Jual</th>
                             <td>:</td>
-                            <td>{{$data->harga_beli + $data->harga_beli * $data->laba / 100 }}</td>
+                            <td>{{ round($data->harga_beli + $data->harga_beli * $data->laba / 100) }}</td>
                         </tr>
                         <tr>
                             <th>Supplier</th>
@@ -44,6 +67,7 @@
                         </tr>
                     </table>
                     <a class="btn btn-info" href="{{url('master-items/form/edit')}}/{{$data->id}}">Edit</a>
+                    <a class="btn btn-outline-danger" href="{{url('master-items/pdf')}}/{{$data->kode}}">Download PDF</a>
                     <a class="btn btn-danger" href="{{url('master-items/delete')}}/{{$data->id}}" onclick="return confirm('Are you sure you want to delete this item?');">Delete</a>
                 </div>
             </div>

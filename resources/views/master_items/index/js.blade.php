@@ -3,31 +3,32 @@
 <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
 
 <script>
-    var start_date = '';
-    var end_date = '';
-    var data_per_fetch = 500;
-    var data_fetched = 0;
-
     $(document).ready(function() {
         $('#table').DataTable({
             searching: false,
             order: [[0, 'desc']],
         });
-        getData()
+        getData();
     });
 
     $('.btn-get-data').click(function() {
-        getData()
-    })
+        getData();
+    });
 
-    function getData(){
-        
+    function getData() {
         $('#loading-filter').show();
         var dataTableObj = $('#table').DataTable();
-        var filter_kode = $('#filter-kode').val()
-        var filter_nama = $('#filter-nama').val()
-        var filter_harga_min = $('#filter-harga-min').val()
-        var filter_harga_max = $('#filter-harga-max').val()
+        var filter_kode = $('#filter-kode').val();
+        var filter_nama = $('#filter-nama').val();
+        var filter_harga_min = $('#filter-harga-min').val();
+        var filter_harga_max = $('#filter-harga-max').val();
+        var queryParams = 'kode=' + encodeURIComponent(filter_kode) +
+            '&nama=' + encodeURIComponent(filter_nama) +
+            '&hargamin=' + encodeURIComponent(filter_harga_min) +
+            '&hargamax=' + encodeURIComponent(filter_harga_max);
+
+        $('#btn-export-pdf').attr('href', '{{url("master-items/pdf")}}?' + queryParams);
+        $('#btn-export-excel').attr('href', '{{url("master-items/excel")}}?' + queryParams);
         dataTableObj.clear().draw();
 
         $.ajax({
@@ -35,42 +36,44 @@
             dataType: 'json',
             tryCount: 0,
             retryLimit: 3,
-            data: 'kode=' + filter_kode + '&nama=' + filter_nama + '&hargamin=' + filter_harga_min + '&hargamax=' + filter_harga_max,
+            data: queryParams,
             success: function(results) {
-                var data = results.data
+                var data = results.data;
 
                 $.each(data, function(index, item) {
-                    array_temp = [];
-                    var harga_jual = item.harga_beli + item.harga_beli * item.laba / 100;
-                    harga_jual = Math.round(harga_jual)
+                    var harga_jual = Math.round(item.harga_beli + item.harga_beli * item.laba / 100);
                     var kode = item.kode;
+                    var fotoHtml = item.foto
+                        ? `<img src="${item.foto}" alt="Foto" style="height:40px;width:40px;object-fit:cover;" class="rounded">`
+                        : '<span class="text-muted">-</span>';
+                    var kategoriHtml = (item.kategoris && item.kategoris.length)
+                        ? item.kategoris.join(', ')
+                        : '<span class="text-muted">-</span>';
+                    var viewHtml = `<a href="{{url('master-items/view/')}}/${kode}" class="btn btn-primary btn-sm">View</a>`;
 
-                    var html = `<a href="{{url('master-items/view/')}}/` + kode + `" class="btn btn-primary">View</a>`
-
-                    $.each(item, function(obj_name, obj_value) {
-                        if (obj_name == 'laba') return false;
-                        array_temp.push(obj_value)
-                    })
-                    array_temp.push(harga_jual)
-                    array_temp.push(item.supplier)
-                    array_temp.push(html)
-
-
-                    dataTableObj.row.add(array_temp).draw(true);
+                    dataTableObj.row.add([
+                        kode,
+                        fotoHtml,
+                        item.nama,
+                        kategoriHtml,
+                        item.jenis,
+                        item.harga_beli,
+                        harga_jual,
+                        item.supplier,
+                        viewHtml
+                    ]).draw(false);
                 });
                 $('#loading-filter').hide();
             },
-            error: function(xhr, textStatus, errorThrown) {
+            error: function() {
                 this.tryCount++;
                 if (this.tryCount <= this.retryLimit) {
                     $.ajax(this);
                     return;
                 }
-                alert('Terjadi kesalahan server, tidak dapat mengambil data')
+                alert('Terjadi kesalahan server, tidak dapat mengambil data');
                 $('#loading-filter').hide();
-
-                return;
             }
-        })
+        });
     }
 </script>
